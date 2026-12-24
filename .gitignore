@@ -1,0 +1,8 @@
+# Developer local files
+.local/
+
+# macOS system files
+.DS_Store
+
+# Neovim log file
+nvim.log
