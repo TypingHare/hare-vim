@@ -5,6 +5,7 @@ require 'plugins.explorer'
 require 'plugins.statusline'
 require 'plugins.bufferline'
 require 'plugins.indent_guide'
+require 'plugins.vertical_ruler'
 
 -- LSP, formatter, linter, and debuger.
 require 'plugins.lsp'
