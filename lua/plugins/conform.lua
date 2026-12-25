@@ -6,6 +6,7 @@ conform.setup {
     formatters_by_ft = {
         lua = { 'stylua' },
         go = { 'gofumpt' },
+        markdown = { 'prettier' },
     },
 
     format_on_save = {

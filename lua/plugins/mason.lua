@@ -17,5 +17,9 @@ require('mason-tool-installer').setup {
         'goimports',
         'golangci-lint',
         'delve',
+
+        -- Markdown
+        'marksman',
+        'prettier',
     },
 }
