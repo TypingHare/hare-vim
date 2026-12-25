@@ -11,6 +11,7 @@ require 'plugins.vertical_ruler'
 require 'plugins.lsp'
 require 'plugins.mason'
 require 'plugins.conform'
+require 'plugins.linter'
 
 -- Coding partners.
 require 'plugins.completion'
