@@ -6,7 +6,7 @@ use {
 
 require('smartcolumn').setup {
     custom_colorcolumn = function()
-        local DEFAULT_WIDTH = '100'
+        local DEFAULT_WIDTH = '80'
         return tostring(DEFAULT_WIDTH)
     end,
 }

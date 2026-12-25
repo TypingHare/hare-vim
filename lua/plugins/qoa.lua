@@ -2,6 +2,9 @@
 
 use {
     'https://github.com/folke/which-key.nvim',
+    'https://github.com/MunifTanjim/nui.nvim',
+    'https://github.com/rcarriga/nvim-notify',
+    'https://github.com/folke/noice.nvim',
 }
 
 -- Enables a timeout when waiting for a mapped key sequence to complete.
@@ -16,3 +19,6 @@ require('which-key').setup {
         rules = false,
     },
 }
+
+require('notify').setup()
+require('noice').setup()
