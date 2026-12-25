@@ -1,28 +1,22 @@
+-- This module configures the appearance of Neovim.
+
 -- Disable Netrw (short for network-oriented reading, writing, and browsing). It
 -- is the default file explorer plugin for Neovim. Since it is quite limited, we
 -- replace it with nvim-tree.
 vim.g.loaded_netrw = 1
 vim.g.loaded_netrwPlugin = 1
 
--- Show line numbers in a column.
+-- Show line numbers in the status column.
 vim.o.number = true
 
 -- Line numbers are relative to where the cursor is.
 vim.o.relativenumber = true
 
--- Show <tab> and trailing spaces.
+-- Show <tab> and trailing spaces. Trailing spaces are displayed as a grey dash.
 vim.o.list = true
 
 -- Keep a list 8 lines above and below the cursor.
 vim.o.scrolloff = 8
-
--- Highlight when yanking text.
-vim.api.nvim_create_autocmd('TextYankPost', {
-    desc = 'Highlight when yanking text',
-    callback = function()
-        vim.hl.hl_op()
-    end,
-})
 
 -- Eable signcolumn.
 vim.opt.signcolumn = 'yes'
@@ -81,3 +75,11 @@ vim.o.tabstop = 4
 
 -- When expanding <Tab>s, the width of shifting lines.
 vim.o.shiftwidth = 4
+
+-- Highlight when yanking text.
+vim.api.nvim_create_autocmd('TextYankPost', {
+    desc = 'Highlight when yanking text',
+    callback = function()
+        vim.hl.hl_op()
+    end,
+})

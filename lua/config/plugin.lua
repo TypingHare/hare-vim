@@ -1,9 +1,10 @@
+-- This module loads files in `lua/plugins`.
+
 -- Appearance.
-require 'plugins.nvim-tree'
+require 'plugins.explorer'
 require 'plugins.statusline'
 require 'plugins.bufferline'
-require 'plugins.indent-guide'
-require 'plugins.git'
+require 'plugins.indent_guide'
 
 -- LSP, formatter, linter, and debuger.
 require 'plugins.lsp'
@@ -15,8 +16,9 @@ require 'plugins.completion'
 require 'plugins.pair'
 
 -- Useful tools.
+require 'plugins.git'
 require 'plugins.telescope'
-require 'plugins.which-key'
+require 'plugins.qoa'
 
 -- Themes.
 require 'plugins.theme'

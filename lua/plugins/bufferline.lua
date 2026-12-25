@@ -1,15 +1,25 @@
+-- This module adds and sets up bufferline plugins.
+--
+-- Bufferline refers to dedicated line, usually displayed on the top of the
+-- editor, that contains a sequence of Neovim buffers as tabs.
+
 use { 'https://github.com/akinsho/bufferline.nvim' }
 
 require('bufferline').setup {
     options = {
         mode = 'buffers',
         diagnostics = 'nvim_lsp',
+        -- "E" stands for error and "W" stands for warning. If a buffer has
+        -- warnings but no errors.
         diagnostics_indicator = function(count, level, _, _)
             local icon = level:match 'error' and 'E' or 'W'
             return ' ' .. icon .. count
         end,
+        -- Do not show close icons because buffers should be closed using
+        -- keyboard, not mouse.
         show_buffer_close_icons = false,
         show_close_icon = false,
+        -- Adjust left margin reserved for NvimTree.
         offsets = {
             {
                 filetype = 'NvimTree',
@@ -18,6 +28,7 @@ require('bufferline').setup {
                 separator = true,
             },
         },
+        -- Disable the visual indicator for the current active buffer.
         indicator = {
             style = 'none',
         },
@@ -57,19 +68,17 @@ end, { desc = 'Close Other Buffers', silent = true })
 -- Save and close the current buffer; select the previous buffer in cycle if
 -- it exists.
 vim.keymap.set('n', '<leader>bd', function()
-    -- Save the current buffer if it has a name and is modifiable and not
-    -- readonly
+    -- Save the current buffer if it has a name, is modifiable, and not
+    -- readonly.
     local buf = vim.api.nvim_get_current_buf()
     local name = vim.api.nvim_buf_get_name(buf)
-    local is_modifiable = vim.bo.modifiable
-    local is_readonly = vim.bo.readonly
-    if name ~= '' and is_modifiable and not is_readonly then
+    if name ~= '' and vim.bo.modifiable and not vim.bo.readonly then
         vim.cmd 'write!'
     end
 
-    -- Select the previous buffer in cycle if it exists
+    -- Select the previous buffer in cycle if it exists.
     require('bufferline.commands').cycle(-1)
 
-    -- Delete the current buffer
+    -- Delete the current buffer.
     vim.cmd('bdelete! ' .. buf)
 end, { desc = 'Close Buffer', silent = true })

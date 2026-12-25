@@ -1,3 +1,6 @@
+-- This module adds and sets up Mason, a popular coding tool (LSP, formatter,
+-- linter, debugger, etc.) installer.
+
 use {
     'https://github.com/mason-org/mason.nvim',
     'https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim',

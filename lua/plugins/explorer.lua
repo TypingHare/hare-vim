@@ -1,3 +1,6 @@
+-- This module adds and sets up NvimTree, a popular file explorer plugin for
+-- Neovim.
+
 use {
     'https://github.com/nvim-tree/nvim-web-devicons',
     'https://github.com/nvim-tree/nvim-tree.lua',

@@ -1,3 +1,5 @@
+-- This module adds and sets up themes.
+
 use {
     'https://github.com/ribru17/bamboo.nvim',
     'https://github.com/catppuccin/nvim',

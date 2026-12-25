@@ -1,3 +1,6 @@
+-- This module adds and sets up the telescope plugin and its extensions.
+-- Telescope is a popular plugin for displaying lists with a fancy TUI window.
+
 vim.api.nvim_create_autocmd('PackChanged', {
     desc = 'Build telescope-fzf-native after installation or update',
     callback = function(ev)
@@ -71,7 +74,8 @@ vim.keymap.set(
 -- opened and recorded before by Neovim.
 vim.keymap.set('n', '<leader>fo', function()
     local cwd = vim.fn.getcwd()
-    local make_entry = require('telescope.make_entry').gen_from_file { cwd = cwd }
+    local make_entry =
+        require('telescope.make_entry').gen_from_file { cwd = cwd }
     require('telescope.builtin').oldfiles {
         cwd_only = true,
         entry_maker = function(path)
@@ -126,6 +130,7 @@ vim.keymap.set('n', 'grd', require('telescope.builtin').lsp_type_definitions, {
     silent = true,
 })
 
+-- List all symbols in the current buffer.
 vim.keymap.set('n', 'gO', require('telescope.builtin').lsp_document_symbols, {
     desc = 'List symbols',
     silent = true,

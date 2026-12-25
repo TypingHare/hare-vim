@@ -1,3 +1,5 @@
+-- This module adds and sets up LSP related plugins.
+
 use { 'https://github.com/neovim/nvim-lspconfig' }
 
 vim.lsp.config('lua_ls', {

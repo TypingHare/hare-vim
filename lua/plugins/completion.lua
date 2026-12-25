@@ -1,3 +1,9 @@
+-- This module adds and sets up completion plugins.
+--
+-- Completion refers to providing a list of candidates for the current editing
+-- text. Editors can select one from the candidates to complete the text without
+-- needing to type it.
+
 use {
     'https://github.com/rafamadriz/friendly-snippets',
     'https://github.com/nvim-mini/mini.icons',
@@ -28,6 +34,7 @@ require('blink.cmp').setup {
                 components = {
                     kind_icon = {
                         text = function(ctx)
+                            ---@diagnostic disable-next-line: undefined-global
                             local icon = MiniIcons.get('lsp', ctx.kind)
                             return icon
                         end,

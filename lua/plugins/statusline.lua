@@ -1,7 +1,11 @@
+-- This module adds and sets up plugin for statusline, which often appears at the
+-- bottom.
+
 use {
     'https://github.com/nvim-lualine/lualine.nvim',
 }
 
+-- Disable the vanilla statusline.
 vim.o.statusline = ' '
 
 require('lualine').setup {
