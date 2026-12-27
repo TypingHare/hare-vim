@@ -21,6 +21,7 @@ require 'plugins.pair'
 -- Useful tools.
 require 'plugins.git'
 require 'plugins.telescope'
+require 'plugins.lspsaga'
 require 'plugins.qoa'
 
 -- Themes.
