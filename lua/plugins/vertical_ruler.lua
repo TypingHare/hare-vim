@@ -1,12 +1,20 @@
 -- This module adds and sets up plugins related to vertical ruler.
 
-use {
-    'https://github.com/m4xshen/smartcolumn.nvim',
-}
+use { 'https://github.com/m4xshen/smartcolumn.nvim' }
+
+local disabled = { 'help', 'text' }
+local columns = {}
+for _, lang in ipairs(require('utils.lang').enabled_langs) do
+    if vim.tbl_isempty(lang.ruler.columns) then
+        vim.list_extend(disabled, lang.filetypes)
+    else
+        for _, ft in ipairs(lang.filetypes) do
+            columns[ft] = lang.ruler.columns
+        end
+    end
+end
 
 require('smartcolumn').setup {
-    custom_colorcolumn = function()
-        local DEFAULT_WIDTH = '80'
-        return tostring(DEFAULT_WIDTH)
-    end,
+    disabled_filetypes = disabled,
+    custom_colorcolumn = columns,
 }

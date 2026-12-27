@@ -7,7 +7,8 @@ require 'plugins.bufferline'
 require 'plugins.indent_guide'
 require 'plugins.vertical_ruler'
 
--- LSP, formatter, linter, and debuger.
+-- Treesitter, LSP, formatter, linter, and debuger.
+require 'plugins.treesitter'
 require 'plugins.lsp'
 require 'plugins.mason'
 require 'plugins.conform'

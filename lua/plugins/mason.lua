@@ -9,20 +9,5 @@ use {
 require('mason').setup()
 
 require('mason-tool-installer').setup {
-    ensure_installed = {
-        -- Lua
-        'lua-language-server',
-        'stylua',
-
-        -- Go
-        'gopls',
-        'gofumpt',
-        'goimports',
-        'golangci-lint',
-        'delve',
-
-        -- Markdown
-        'marksman',
-        'prettier',
-    },
+    ensure_installed = require('utils.lang').collect_mason_tool_names(),
 }

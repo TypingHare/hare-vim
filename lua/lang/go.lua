@@ -11,4 +11,4 @@ require('go').setup {
     },
 }
 
-vim.lsp.enable { 'gopls' }
+vim.lsp.enable 'gopls'

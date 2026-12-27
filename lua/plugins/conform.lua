@@ -6,12 +6,7 @@ use { 'https://github.com/stevearc/conform.nvim' }
 local conform = require 'conform'
 
 conform.setup {
-    formatters_by_ft = {
-        lua = { 'stylua' },
-        go = { 'gofumpt' },
-        markdown = { 'prettier' },
-    },
-
+    formatters_by_ft = require('utils.lang').collect_formatters_by_types(),
     format_on_save = {
         -- The formatting process is killed after 3000 milliseconds.
         timeout_ms = 3000,

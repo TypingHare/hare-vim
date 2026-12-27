@@ -2,24 +2,9 @@
 
 use { 'https://github.com/neovim/nvim-lspconfig' }
 
-vim.lsp.config('lua_ls', {
-    settings = {
-        Lua = {
-            runtime = {
-                version = 'LuaJIT',
-            },
-            diagnostics = {
-                globals = { 'vim' },
-            },
-            workspace = {
-                library = {
-                    vim.env.VIMRUNTIME,
-                    vim.fn.stdpath 'data'
-                        .. '/site/pack/core/opt/nvim-tree.lua/lua',
-                },
-            },
-        },
-    },
-})
-
-vim.lsp.enable 'lua_ls'
+vim.keymap.set(
+    'n',
+    '<leader>cr',
+    vim.lsp.buf.rename,
+    { desc = 'Rename Identifier', silent = true }
+)
