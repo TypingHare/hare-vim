@@ -9,7 +9,7 @@ Lang.register {
     name = 'lua',
     filetypes = { 'lua' },
     import_fn = function()
-        require 'lang.lua'
+        require 'langs.lua'
     end,
     indent = {
         type = 'space',
@@ -35,7 +35,7 @@ Lang.register {
     name = 'markdown',
     filetypes = { 'markdown' },
     import_fn = function()
-        require 'lang.markdown'
+        require 'langs.markdown'
     end,
     indent = {
         type = 'space',
@@ -64,7 +64,7 @@ Lang.register {
     name = 'json',
     filetypes = { 'json', 'jsonc' },
     import_fn = function()
-        require 'lang.json'
+        require 'langs.json'
     end,
     indent = {
         type = 'space',
@@ -91,7 +91,7 @@ Lang.register {
     name = 'toml',
     filetypes = { 'toml' },
     import_fn = function()
-        require 'lang.toml'
+        require 'langs.toml'
     end,
     indent = {
         type = 'space',
@@ -109,7 +109,7 @@ Lang.register {
     name = 'yaml',
     filetypes = { 'yaml' },
     import_fn = function()
-        require 'lang.yaml'
+        require 'langs.yaml'
     end,
     indent = {
         type = 'space',
@@ -128,7 +128,7 @@ Lang.register {
     name = 'bash',
     filetypes = { 'sh', 'zsh' },
     import_fn = function()
-        require 'lang.bash'
+        require 'langs.bash'
     end,
     indent = {
         type = 'space',
@@ -148,7 +148,7 @@ Lang.register {
     name = 'xml',
     filetypes = { 'xml' },
     import_fn = function()
-        require 'lang.xml'
+        require 'langs.xml'
     end,
     indent = {
         type = 'space',
@@ -175,7 +175,7 @@ Lang.register {
         }
     end,
     import_fn = function()
-        require 'lang.systemd'
+        require 'langs.systemd'
     end,
     indent = {
         type = 'space',
@@ -208,7 +208,7 @@ Lang.register {
     name = 'sql',
     filetypes = { 'sql' },
     import_fn = function()
-        require 'lang.sql'
+        require 'langs.sql'
     end,
     indent = {
         type = 'space',
@@ -226,7 +226,7 @@ Lang.register {
     name = 'go',
     filetypes = { 'go', 'gomod', 'gowork', 'gosum' },
     import_fn = function()
-        require 'lang.go'
+        require 'langs.go'
     end,
     indent = {
         type = 'space',
@@ -264,7 +264,7 @@ Lang.register {
     name = 'latex',
     filetypes = { 'tex', 'bib' },
     import_fn = function()
-        require 'lang.latex'
+        require 'langs.latex'
     end,
     indent = {
         type = 'space',
@@ -282,7 +282,7 @@ Lang.register {
     name = 'python',
     filetypes = { 'python' },
     import_fn = function()
-        require 'lang.python'
+        require 'langs.python'
     end,
     indent = {
         type = 'space',
@@ -300,7 +300,7 @@ Lang.register {
     name = 'javascript',
     filetypes = { 'javascript', 'javascriptreact' },
     import_fn = function()
-        require 'lang.javascript'
+        require 'langs.javascript'
     end,
     indent = {
         type = 'space',
@@ -319,7 +319,7 @@ Lang.register {
     name = 'typescript',
     filetypes = { 'typescript', 'typescriptreact' },
     import_fn = function()
-        require 'lang.javascript'
+        require 'langs.javascript'
     end,
     indent = {
         type = 'space',
@@ -338,7 +338,7 @@ Lang.register {
     name = 'css',
     filetypes = { 'css', 'scss', 'less' },
     import_fn = function()
-        require 'lang.css'
+        require 'langs.css'
     end,
     indent = {
         type = 'space',
@@ -356,7 +356,7 @@ Lang.register {
     name = 'html',
     filetypes = { 'html' },
     import_fn = function()
-        require 'lang.html'
+        require 'langs.html'
     end,
     indent = {
         type = 'space',

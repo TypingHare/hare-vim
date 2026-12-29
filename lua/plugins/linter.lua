@@ -1,4 +1,4 @@
--- This module adds and sets up LSP related plugins.
+-- This module adds and sets up linter related plugins.
 
 use { 'https://github.com/mfussenegger/nvim-lint' }
 

@@ -1,55 +1,72 @@
--- This module provides a lightweight framework of controlling
+-- This module manages the language registry and the list of enabled languages.
+-- For each enabled language, it sets up FileType callbacks and collects
+-- parser, tool, formatter, and linter settings for plugins.
 
 local M = {
+    --- All language definitions keyed by name, including disabled languages.
     ---@type table<string, hare.lang>
     registered_langs = {},
+
+    --- Language definitions in the order they were enabled.
     ---@type hare.lang[]
     enabled_langs = {},
 }
 
+--- Settings shared by a language's Neovim filetypes.
 ---@class hare.lang
----@field name string
----@field filetypes string[]
----@field import_fn? fun()
----@field init_fn? fun()
----@field indent hare.lang.indent
----@field ruler hare.lang.ruler
----@field treesitter hare.lang.treesitter
----@field lsp hare.lang.lsp?
----@field formatter hare.lang.formatter?
----@field linter hare.lang.linter?
----@field debugger hare.lang.debugger?
+---@field name string Key in enabled_langs.
+---@field filetypes string[] Matching Neovim filetypes.
+---@field import_fn? fun() Runs on the first matching FileType event.
+---@field init_fn? fun() Runs after all selected languages are enabled.
+---@field indent hare.lang.indent Buffer indentation.
+---@field ruler hare.lang.ruler SmartColumn guides.
+---@field treesitter hare.lang.treesitter Parsers and highlighting.
+---@field lsp hare.lang.lsp? Language servers for Mason to install.
+---@field formatter hare.lang.formatter? Conform formatters.
+---@field linter hare.lang.linter? Linters to run after saving.
+---@field debugger hare.lang.debugger? Debug adapters for Mason to install.
 
+--- Indentation options applied to each matching buffer on FileType.
 ---@class hare.lang.indent
----@field type 'space' | 'tab'
----@field width integer
----@field display_width integer
----@field shift_width integer
+---@field type 'space' | 'tab' Use 'space' to enable 'expandtab'.
+---@field width integer Tab and Backspace step ('softtabstop').
+---@field display_width integer Tab width ('tabstop').
+---@field shift_width integer Indent width ('shiftwidth').
 
+--- SmartColumn settings shared by all filetypes of a language.
 ---@class hare.lang.ruler
----@field columns integer[]
+---@field columns integer[] Guide positions. An empty list disables guides.
 
+--- Tree-sitter parser installation and highlighting are configured separately.
 ---@class hare.lang.treesitter
----@field names string[]
----@field enabled? boolean
----@field highlight_enabled? boolean
+---@field names string[] Parsers to install.
+---@field enabled? boolean Enable parser installation and highlighting.
+---@field highlight_enabled? boolean Enable syntax highlighting.
 
+--- Mason installation settings for servers enabled in the language module.
 ---@class hare.lang.lsp
----@field names string[]
----@field enabled? boolean
+---@field names string[] Server names.
+---@field mason_names? string[] Mason package names overriding names.
+---@field enabled? boolean Install servers via Mason.
 
+--- Conform runs the configured formatters in the order listed.
 ---@class hare.lang.formatter
----@field mason_names? string[] Mason packages when formatter IDs differ.
----@field names string[]
----@field enabled? boolean
+---@field names string[] Conform IDs in execution order.
+---@field mason_names? string[] Mason package names overriding names.
+---@field enabled? boolean Install and register formatters.
+---@field filetypes? string[] Override filetypes for formatting only.
 
+--- nvim-lint runs these linters for each filetype of the language.
 ---@class hare.lang.linter
----@field names string[]
----@field enabled? boolean
+---@field names string[] nvim-lint IDs.
+---@field mason_names? string[] Mason package names overriding names.
+---@field enabled? boolean Install and register linters.
 
+--- Mason installation settings for debug adapters.
 ---@class hare.lang.debugger
----@field names string[]
----@field enabled? boolean
+---@field names string[] Debug adapter names.
+---@field mason_names? string[] Mason package names overriding names.
+---@field enabled? boolean Install adapters via Mason.
 
 --- Registers a language.
 ---
@@ -151,8 +168,14 @@ function M.collect_formatters_by_types()
 
     for _, lang in pairs(M.enabled_langs) do
         if lang.formatter and lang.formatter.enabled ~= false then
-            for _, filetype in pairs(lang.filetypes) do
-                formatter_by_types[filetype] = lang.formatter.names
+            if lang.formatter.filetypes ~= nil then
+                for _, filetype in pairs(lang.formatter.filetypes) do
+                    formatter_by_types[filetype] = lang.formatter.names
+                end
+            else
+                for _, filetype in pairs(lang.filetypes) do
+                    formatter_by_types[filetype] = lang.formatter.names
+                end
             end
         end
     end

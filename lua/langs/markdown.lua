@@ -1,7 +1,7 @@
 use { 'https://github.com/MeanderingProgrammer/render-markdown.nvim' }
 
 require('render-markdown').setup {
-    render_modes = { 'c', 't' },
+    render_modes = {},
     heading = {
         enabled = true,
     },
