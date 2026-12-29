@@ -68,17 +68,23 @@ end, { desc = 'Close Other Buffers', silent = true })
 -- Save and close the current buffer; select the previous buffer in cycle if
 -- it exists.
 vim.keymap.set('n', '<leader>bd', function()
-    -- Save the current buffer if it has a name, is modifiable, and not
-    -- readonly.
     local buf = vim.api.nvim_get_current_buf()
     local name = vim.api.nvim_buf_get_name(buf)
-    if name ~= '' and vim.bo.modifiable and not vim.bo.readonly then
-        vim.cmd 'write!'
+
+    -- Save modified, writable files.
+    if vim.bo.modified and name ~= '' and not vim.bo.readonly then
+        vim.cmd 'write'
+    end
+
+    -- Ask before discarding unsaved changes.
+    if vim.bo.modified then
+        vim.cmd('confirm bdelete ' .. buf)
+        return
     end
 
     -- Select the previous buffer in cycle if it exists.
     require('bufferline.commands').cycle(-1)
 
-    -- Delete the current buffer.
-    vim.cmd('bdelete! ' .. buf)
+    -- Delete the original buffer.
+    vim.cmd('bdelete ' .. buf)
 end, { desc = 'Close Buffer', silent = true })
