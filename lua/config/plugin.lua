@@ -23,6 +23,7 @@ require 'plugins.wrapping'
 require 'plugins.git'
 require 'plugins.telescope'
 require 'plugins.lspsaga'
+require 'plugins.terminal'
 require 'plugins.qol'
 
 -- Themes.

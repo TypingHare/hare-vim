@@ -2,7 +2,19 @@
 
 use { 'https://github.com/m4xshen/smartcolumn.nvim' }
 
-local disabled = { 'help', 'text' }
+local disabled = {
+    '', -- Buffers without a filetype
+    'help', -- Help pages
+    'text', -- Plain text
+    'qf', -- Quickfix and location lists
+    'checkhealth', -- Health checks
+    'noice', -- Messages and notifications
+    'notify', -- nvim-notify
+    'man', -- Manual pages
+    'gitcommit', -- Git commit messages
+    'gitrebase', -- Git rebase
+    'toggleterm', -- ToggleTerm terminals
+}
 local columns = {}
 for _, lang in ipairs(require('utils.lang').enabled_langs) do
     if vim.tbl_isempty(lang.ruler.columns) then
