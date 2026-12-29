@@ -249,7 +249,9 @@ Lang.register {
         names = { 'gopls' },
     },
     formatter = {
-        names = { 'gofumpt', 'goimports' },
+        names = { 'goimports', 'golines' },
+        mason_names = { 'goimports', 'golines', 'gofumpt' },
+        filetypes = { 'go' },
     },
     linter = {
         names = { 'golangcilint' },
