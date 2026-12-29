@@ -156,6 +156,10 @@
     "which-key.nvim": {
       "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
       "src": "https://github.com/folke/which-key.nvim"
+    },
+    "wrapping.nvim": {
+      "rev": "0e25723cef7cd49f4e267e33ba4afbb2e5b63fff",
+      "src": "https://github.com/andrewferrier/wrapping.nvim"
     }
   }
 }

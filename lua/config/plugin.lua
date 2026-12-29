@@ -17,6 +17,7 @@ require 'plugins.linter'
 -- Coding partners.
 require 'plugins.completion'
 require 'plugins.pair'
+require 'plugins.wrapping'
 
 -- Useful tools.
 require 'plugins.git'
