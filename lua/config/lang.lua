@@ -372,11 +372,32 @@ Lang.register {
     formatter = { names = { 'prettier' } },
 }
 
+Lang.register {
+    name = 'java',
+    filetypes = { 'java' },
+    import_fn = function()
+        require 'langs.java'
+    end,
+    indent = {
+        type = 'space',
+        width = 4,
+        display_width = 4,
+        shift_width = 4,
+    },
+    lsp = {
+        names = { 'jdtls' },
+    },
+    ruler = {
+        columns = { 100 },
+    },
+    treesitter = {
+        names = { 'java' },
+    },
+}
+
 -- These languages are enabled for a new system because they are pretty common
--- in DevOps work. Developers have to enable high-level programming language
--- like Go and TypeScript on their machines manually by editing this file:
---
---     ~/.local/state/<app_name>/hare/enabled_langs
+-- in DevOps work. Use :EnableLang and :DisableLang to change the selection
+-- for the next Neovim startup.
 --
 local default_enabled_langs = {
     'lua',

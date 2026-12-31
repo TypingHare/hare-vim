@@ -252,4 +252,79 @@ function M.get_enabled_langs_from_file()
     return langs
 end
 
+-- Register a command that prints all registered languages.
+vim.api.nvim_create_user_command('RegisteredLangs', function()
+    --- @type string[]
+    local langs = {}
+    for _, lang in pairs(M.registered_langs) do
+        table.insert(langs, lang.name)
+    end
+
+    vim.print(langs)
+end, { nargs = 0 })
+
+-- Register a command that prints all enabled languages.
+vim.api.nvim_create_user_command('EnabledLangs', function()
+    vim.print(M.get_enabled_langs_from_file())
+end, { nargs = 0 })
+
+-- Register a command that prints all disabled languages.
+vim.api.nvim_create_user_command('DisabledLangs', function()
+    local enabled = M.get_enabled_langs_from_file()
+    local disabled = {}
+    for name in pairs(M.registered_langs) do
+        if not vim.tbl_contains(enabled, name) then
+            table.insert(disabled, name)
+        end
+    end
+    vim.print(disabled)
+end, { nargs = 0 })
+
+--- Enables or disables a language.
+---
+--- @param name string name of the language to enable or disable
+--- @param enable boolean true to enable the language; false otherwise
+local function set_language_enabled(name, enable)
+    if not M.registered_langs[name] then
+        vim.notify('Unregistered language: ' .. name, vim.log.levels.WARN)
+        return
+    end
+
+    local langs = M.get_enabled_langs_from_file()
+    if vim.tbl_contains(langs, name) == enable then
+        local message = enable and ' is already enabled' or ' is not enabled'
+        vim.notify(name .. message, vim.log.levels.WARN)
+        return
+    end
+
+    if enable then
+        table.insert(langs, name)
+    else
+        langs = vim.tbl_filter(function(lang)
+            return lang ~= name
+        end, langs)
+    end
+
+    if vim.fn.writefile(langs, enabled_langs_file) == 0 then
+        vim.notify 'Restart Neovim to apply language changes.'
+    end
+end
+
+--- Retrieves language names by prefix.
+local function get_lang_names_by_prefix(prefix)
+    local names = vim.tbl_filter(function(name)
+        return vim.startswith(name, prefix)
+    end, vim.tbl_keys(M.registered_langs))
+    table.sort(names)
+    return names
+end
+
+vim.api.nvim_create_user_command('EnableLang', function(opts)
+    set_language_enabled(opts.args, true)
+end, { nargs = 1, complete = get_lang_names_by_prefix })
+
+vim.api.nvim_create_user_command('DisableLang', function(opts)
+    set_language_enabled(opts.args, false)
+end, { nargs = 1, complete = get_lang_names_by_prefix })
+
 return M
